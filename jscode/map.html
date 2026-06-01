@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>從零開始學 JS — 章節地圖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark brand-mark-ai">JS</span>
+      <span class="brand-name">從零開始學 JS</span>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">首頁</a>
+      <a href="map.html" class="active">章節地圖</a>
+    </nav>
+    <div class="header-right">
+      <a class="cta" href="lesson.html?lesson=1.1">繼續學習</a>
+    </div>
+  </header>
+
+  <main class="map-page">
+    <div class="map-header">
+      <span class="pill">章節地圖</span>
+      <h1>從零開始學 JS</h1>
+      <p>14 章、約 150 課。每章打開可以看到所有小節。</p>
+      <div class="overall-progress">
+        <div class="ring" id="progressRing"><span id="progressPct">0%</span></div>
+        <div class="ring-label">
+          <small>整體進度</small>
+          <strong id="progressCount">0 / 150</strong> 課
+        </div>
+      </div>
+    </div>
+
+    <div class="chapter-list" id="chapterList"></div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="progress.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>

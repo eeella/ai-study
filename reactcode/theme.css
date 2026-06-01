@@ -1,0 +1,111 @@
+/* ===========================================================
+   React 課程藍色主題覆寫
+   蓋掉 ../jscode/styles.css 裡的綠色 token
+   =========================================================== */
+:root {
+  /* 背景 — 乾淨偏白，襯出強烈的藍 */
+  --bg: #F2F6FD;
+  --bg-soft: #FAFCFF;
+  --card-bg: #FFFFFF;
+  --card-bg-strong: #C7DCFA;
+
+  /* 進行中：飽和、有精神的電子藍 */
+  --orange: #1F6FEB;
+  --orange-deep: #0B49B8;
+  --orange-light: #B7D2FC;
+  --orange-soft: #C9DCFB;
+  --orange-very-soft: #E4EEFE;
+
+  /* 完成：再深一階的靛藍，跟進行中差別更明顯 */
+  --mint: #0030A8;
+  --mint-light: #4E70CC;
+  --mint-soft: #B3C2EA;
+
+  /* 文字 — 接近黑藍、極高對比 */
+  --text: #07142E;
+  --text-muted: #3A4A6E;
+  --text-soft: #7080A0;
+
+  /* 邊框銳利化 */
+  --border: #A8C0E5;
+  --border-soft: #D2E0F5;
+
+  /* code 配色：淺灰系 — 對比柔和、辨識度夠 */
+  --code-bg: #E2E7EE;
+  --code-text: #2B3447;
+
+  /* 終端機：深藍黑、跟主視覺一致 */
+  --terminal-bg: #0A1430;
+  --terminal-header: #15224A;
+  --terminal-text: #E6EEFF;
+  --terminal-prompt: #7FA3FF;
+
+  --shadow-sm: 0 1px 3px rgba(10, 30, 80, 0.10);
+  --shadow-md: 0 4px 16px rgba(10, 30, 80, 0.12);
+  --shadow-lg: 0 10px 32px rgba(10, 30, 80, 0.18);
+}
+
+/* React 品牌 mark */
+.brand-mark.react-mark {
+  background: #1F6FEB;
+  color: #fff;
+}
+
+/* 頂部 CTA 按鈕改成深藍 + 白字（高對比） */
+.cta {
+  background: #0B49B8 !important;
+  color: #fff !important;
+}
+.cta:hover {
+  background: #07379A !important;
+}
+
+/* 章節地圖頁的 pill 改成飽和藍 */
+.pill {
+  background: #1F6FEB !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+
+/* 完成的章節 — 用深一階靛藍標示，跟進行中能分辨 */
+.chapter.done .chapter-num,
+.lesson-card.done .lesson-num {
+  background: #0030A8 !important;
+  color: #fff !important;
+}
+
+/* 步驟標籤、小提示也跟著加深 */
+.step-label {
+  color: #0B49B8 !important;
+}
+
+/* sidebar 步驟「目前」狀態 */
+.step-item.current .step-bullet {
+  background: #1F6FEB !important;
+  color: #fff !important;
+}
+.step-item.done .step-bullet {
+  background: #0030A8 !important;
+  color: #fff !important;
+}
+
+/* React 課程的終端機標題改成 jsx */
+.terminal-title.jsx::after { content: ' — jsx'; }
+
+/* JSX 預覽框（React 專用） */
+.jsx-preview {
+  border-radius: var(--radius-sm);
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 18px 22px;
+  margin: 18px 0;
+  font-family: 'Noto Sans TC', system-ui, sans-serif;
+  box-shadow: var(--shadow-sm);
+}
+.jsx-preview-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}

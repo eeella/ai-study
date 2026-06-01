@@ -1,0 +1,9 @@
+# 只追蹤首頁與兩個課程資料夾,其他全部忽略
+/*
+!/.gitignore
+!/index.html
+!/jscode/
+!/reactcode/
+
+# 系統檔案
+.DS_Store

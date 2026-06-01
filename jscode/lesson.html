@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>從零開始學 JS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark brand-mark-ai">JS</span>
+      <span class="brand-name">從零開始學 JS</span>
+    </div>
+    <nav class="site-nav">
+      <a href="index.html">首頁</a>
+      <a href="map.html">章節地圖</a>
+    </nav>
+    <div class="header-right">
+      <a class="cta" href="#" id="continueLink">繼續學習</a>
+    </div>
+  </header>
+
+  <div class="lesson-topbar">
+    <a class="back" href="map.html">‹ 章節地圖</a>
+    <div class="breadcrumb" id="breadcrumb"></div>
+    <div class="step-progress" id="stepProgress"></div>
+  </div>
+  <div class="lesson-progress-bar"><div id="progressBarFill"></div></div>
+
+  <main class="lesson-page">
+    <aside class="lesson-sidebar" id="lessonSidebar"></aside>
+    <section class="lesson-content" id="lessonContent"></section>
+  </main>
+
+  <button class="continue-btn" id="continueBtn" disabled>
+    繼續 <span class="enter-icon">⏎</span>
+  </button>
+
+  <script src="data.js"></script>
+  <script src="progress.js"></script>
+  <script src="lesson.js"></script>
+</body>
+</html>
