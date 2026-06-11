@@ -380,12 +380,16 @@ function renderFillBlank(step) {
     </div>
     <p class="fill-blank-feedback" id="fbFeedback"></p>
     <p style="text-align:center;color:var(--text-muted);font-size:14px">${fmt(step.hint || '')}</p>
+    <div class="reveal-row">
+      <button class="reveal-answer" id="fbReveal">🙈 我卡住了，看答案</button>
+    </div>
   `;
 }
 
 function attachFillBlank(step) {
   const input = document.getElementById('fbInput');
   const fb = document.getElementById('fbFeedback');
+  const reveal = document.getElementById('fbReveal');
 
   input.addEventListener('input', () => {
     const val = input.value.trim();
@@ -416,6 +420,18 @@ function attachFillBlank(step) {
       onContinue();
     }
   });
+
+  // 「看答案」按鈕：填入答案 + 標記為完成
+  if (reveal) {
+    reveal.addEventListener('click', () => {
+      input.value = step.answer;
+      fb.textContent = `答案是 ${step.answer} — 看懂了再按 Enter 繼續`;
+      fb.className = 'fill-blank-feedback ok';
+      state.stepCompleted = true;
+      updateContinueButton();
+      input.focus();
+    });
+  }
 }
 
 function renderQuiz(step) {

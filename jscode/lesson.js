@@ -380,12 +380,16 @@ function renderFillBlank(step) {
     </div>
     <p class="fill-blank-feedback" id="fbFeedback"></p>
     <p style="text-align:center;color:var(--text-muted);font-size:14px">${fmt(step.hint || '')}</p>
+    <div class="reveal-row">
+      <button class="reveal-answer" id="fbReveal">🙈 我卡住了，看答案</button>
+    </div>
   `;
 }
 
 function attachFillBlank(step) {
   const input = document.getElementById('fbInput');
   const fb = document.getElementById('fbFeedback');
+  const reveal = document.getElementById('fbReveal');
 
   input.addEventListener('input', () => {
     const val = input.value.trim();
@@ -416,6 +420,18 @@ function attachFillBlank(step) {
       onContinue();
     }
   });
+
+  // 「看答案」按鈕：填入答案 + 標記為完成
+  if (reveal) {
+    reveal.addEventListener('click', () => {
+      input.value = step.answer;
+      fb.textContent = `答案是 ${step.answer} — 看懂了再按 Enter 繼續`;
+      fb.className = 'fill-blank-feedback ok';
+      state.stepCompleted = true;
+      updateContinueButton();
+      input.focus();
+    });
+  }
 }
 
 function renderQuiz(step) {
@@ -683,8 +699,21 @@ function showLessonComplete() {
   const idx = state.lessonIdx;
   const lessons = state.chapter.lessons;
   const prev = idx > 0 ? lessons[idx - 1] : null;
-  const next = idx < lessons.length - 1 ? lessons[idx + 1] : null;
-  const nextHasContent = next && next.steps && next.steps.length > 0;
+
+  // 找下一節：先看本章下一節，沒有就跨到下一章第一節有內容的
+  let next = idx < lessons.length - 1 ? lessons[idx + 1] : null;
+  let nextHasContent = next && next.steps && next.steps.length > 0;
+  if (!nextHasContent) {
+    const chIdx = CHAPTERS.findIndex(c => c.id === state.chapter.id);
+    for (let ci = chIdx + 1; ci < CHAPTERS.length; ci++) {
+      const firstWithContent = CHAPTERS[ci].lessons.find(l => l.steps && l.steps.length > 0);
+      if (firstWithContent) {
+        next = firstWithContent;
+        nextHasContent = true;
+        break;
+      }
+    }
+  }
 
   const navCards = `
     <div class="complete-nav">

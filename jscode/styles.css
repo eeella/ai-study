@@ -1078,6 +1078,29 @@ body.home-body .brand-mark-ai {
 .fill-blank-feedback.ok { color: var(--mint); }
 .fill-blank-feedback.err { color: var(--orange-deep); }
 
+/* 「卡住了，看答案」按鈕 — 給 fillBlank 用 */
+.reveal-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+.reveal-answer {
+  background: transparent;
+  border: 1px dashed var(--text-muted);
+  color: var(--text-muted);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.reveal-answer:hover {
+  border-color: var(--orange-deep);
+  color: var(--orange-deep);
+  background: rgba(255, 138, 76, 0.06);
+}
+
 /* 小測驗 */
 .quiz-question {
   font-size: 18px;
