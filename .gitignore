@@ -1,6 +1,7 @@
 # 只追蹤首頁與兩個課程資料夾,其他全部忽略
 /*
 !/.gitignore
+!/.nojekyll
 !/index.html
 !/jscode/
 !/reactcode/
